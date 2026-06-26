@@ -1,0 +1,36 @@
+<svg width="320" height="320" viewBox="0 0 320 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">SERMS logo</title>
+  <desc id="desc">Stakeholder Engagement and Resource Management System logo with a house, family, and connected network.</desc>
+  <rect width="320" height="320" rx="34" fill="#0E2738"/>
+  <rect x="14" y="14" width="292" height="292" rx="25" fill="url(#paint0_radial)"/>
+  <circle cx="160" cy="128" r="96" stroke="#FFE282" stroke-width="10"/>
+  <ellipse cx="160" cy="128" rx="103" ry="54" stroke="#57C7EB" stroke-width="7" transform="rotate(-25 160 128)"/>
+  <ellipse cx="160" cy="128" rx="103" ry="54" stroke="#FFE282" stroke-width="7" stroke-dasharray="25 18" transform="rotate(25 160 128)"/>
+  <path d="M98 127L160 75L222 127" stroke="#FFE282" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M112 127V180H208V127" fill="#FFE282"/>
+  <path d="M112 127V180H135V151C135 144.925 139.925 140 146 140H174C180.075 140 185 144.925 185 151V180H208V127L160 87L112 127Z" fill="#FFE282"/>
+  <path d="M160 119C153 108 137 113 137 126C137 139 160 151 160 151C160 151 183 139 183 126C183 113 167 108 160 119Z" fill="#0E2738"/>
+  <circle cx="132" cy="147" r="11" fill="#0E2738"/>
+  <circle cx="188" cy="147" r="11" fill="#0E2738"/>
+  <path d="M132 164V196M112 196L132 164L152 196" stroke="#0E2738" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M188 164V196M168 196L188 164L208 196" stroke="#0E2738" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="160" cy="32" r="14" fill="#57C7EB" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="223" cy="58" r="12" fill="#57C7EB" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="255" cy="116" r="12" fill="#FFE282" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="239" cy="190" r="12" fill="#57C7EB" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="160" cy="224" r="15" fill="#FFE282" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="81" cy="190" r="12" fill="#57C7EB" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="65" cy="116" r="12" fill="#FFE282" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="97" cy="58" r="12" fill="#57C7EB" stroke="#0E2738" stroke-width="5"/>
+  <circle cx="160" cy="275" r="1" fill="transparent"/>
+  <path d="M61 255H259" stroke="#FFE282" stroke-width="14" stroke-linecap="round"/>
+  <path d="M73 255H247" stroke="#FFE282" stroke-width="31" stroke-linecap="round" stroke-dasharray="26 10"/>
+  <text x="160" y="270" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="51" font-weight="800" letter-spacing="4" fill="#FFE282">SERMS</text>
+  <defs>
+    <radialGradient id="paint0_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(160 123) rotate(90) scale(180)">
+      <stop stop-color="#005B90"/>
+      <stop offset="0.58" stop-color="#004F79"/>
+      <stop offset="1" stop-color="#0B2F51"/>
+    </radialGradient>
+  </defs>
+</svg>

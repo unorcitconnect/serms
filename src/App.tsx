@@ -1,9 +1,11 @@
 import { ConfigProvider, theme } from 'antd'
 import { useState } from 'react'
+import type { ReactNode } from 'react'
 import { dashboardMockByMonth, dashboardMonths, type DashboardMonth } from './data/mockData'
 import { AppShell, type PageKey } from './layouts/AppShell'
 import { DashboardPage } from './pages/DashboardPage'
 import { DonationsPage } from './pages/DonationsPage'
+import { LoginPage } from './pages/LoginPage'
 import { PartnershipsPage } from './pages/PartnershipsPage'
 import { ReportsPage } from './pages/ReportsPage'
 import { SettingsPage } from './pages/SettingsPage'
@@ -12,10 +14,25 @@ import { addDonationRecord, loadDonationRecords } from './services/donationStora
 import type { Donation } from './types'
 import './App.css'
 
+const AUTH_STORAGE_KEY = 'serms-authenticated'
+
 function App() {
+  const [isAuthenticated, setIsAuthenticated] = useState(() => localStorage.getItem(AUTH_STORAGE_KEY) === 'true')
   const [activePage, setActivePage] = useState<PageKey>('dashboard')
   const [dashboardMonth, setDashboardMonth] = useState<DashboardMonth>('June 2026')
   const [donationRecords, setDonationRecords] = useState<Donation[]>(() => loadDonationRecords())
+
+  const handleLogin = () => {
+    localStorage.setItem(AUTH_STORAGE_KEY, 'true')
+    setIsAuthenticated(true)
+    setActivePage('dashboard')
+  }
+
+  const handleLogout = () => {
+    localStorage.removeItem(AUTH_STORAGE_KEY)
+    setIsAuthenticated(false)
+    setActivePage('dashboard')
+  }
 
   const handleDonationCreate = (donation: Donation) => {
     const nextDonations = addDonationRecord(donation)
@@ -24,7 +41,7 @@ function App() {
     setActivePage('dashboard')
   }
 
-  const pageMap: Record<PageKey, React.ReactNode> = {
+  const pageMap: Record<PageKey, ReactNode> = {
     dashboard: <DashboardPage donationRecords={donationRecords} selectedMonth={dashboardMonth} />,
     donations: <DonationsPage donationRecords={donationRecords} onDonationCreate={handleDonationCreate} />,
     stakeholders: <StakeholdersPage />,
@@ -84,19 +101,24 @@ function App() {
         },
       }}
     >
-      <AppShell
-        activePage={activePage}
-        dashboardMonth={dashboardMonth}
-        dashboardMonthOptions={dashboardMonths}
-        onDashboardMonthChange={(month) => {
-          if (month in dashboardMockByMonth) {
-            setDashboardMonth(month as DashboardMonth)
-          }
-        }}
-        onPageChange={setActivePage}
-      >
-        {pageMap[activePage]}
-      </AppShell>
+      {isAuthenticated ? (
+        <AppShell
+          activePage={activePage}
+          dashboardMonth={dashboardMonth}
+          dashboardMonthOptions={dashboardMonths}
+          onDashboardMonthChange={(month) => {
+            if (month in dashboardMockByMonth) {
+              setDashboardMonth(month as DashboardMonth)
+            }
+          }}
+          onLogout={handleLogout}
+          onPageChange={setActivePage}
+        >
+          {pageMap[activePage]}
+        </AppShell>
+      ) : (
+        <LoginPage onLogin={handleLogin} />
+      )}
     </ConfigProvider>
   )
 }

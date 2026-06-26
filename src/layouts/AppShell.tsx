@@ -5,6 +5,7 @@ import {
   DownOutlined,
   FileTextOutlined,
   GiftOutlined,
+  LogoutOutlined,
   MenuFoldOutlined,
   MenuUnfoldOutlined,
   ShakeOutlined,
@@ -16,7 +17,7 @@ import { Button, Layout, Menu, Select, Space, Typography } from 'antd'
 import type { MenuProps } from 'antd'
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import sermsLogo from '../assets/serms-logo.jpg'
+import sermsLogo from '../assets/serms-logo.svg'
 import type { DashboardMonth } from '../data/mockData'
 
 const { Header, Sider, Content } = Layout
@@ -38,6 +39,7 @@ interface AppShellProps {
   dashboardMonth: DashboardMonth
   dashboardMonthOptions: DashboardMonth[]
   onDashboardMonthChange: (month: DashboardMonth) => void
+  onLogout: () => void
   onPageChange: (page: PageKey) => void
 }
 
@@ -47,6 +49,7 @@ export function AppShell({
   dashboardMonth,
   dashboardMonthOptions,
   onDashboardMonthChange,
+  onLogout,
   onPageChange,
 }: AppShellProps) {
   const [isMobileSidebar, setIsMobileSidebar] = useState(false)
@@ -135,6 +138,7 @@ export function AppShell({
               </div>
               <DownOutlined className="text-xs text-white/75" />
             </Space>
+            <Button aria-label="Log out" className="text-white" icon={<LogoutOutlined />} shape="circle" type="text" onClick={onLogout} />
           </Space>
         </Header>
 
