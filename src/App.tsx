@@ -8,15 +8,25 @@ import { PartnershipsPage } from './pages/PartnershipsPage'
 import { ReportsPage } from './pages/ReportsPage'
 import { SettingsPage } from './pages/SettingsPage'
 import { StakeholdersPage } from './pages/StakeholdersPage'
+import { addDonationRecord, loadDonationRecords } from './services/donationStorage'
+import type { Donation } from './types'
 import './App.css'
 
 function App() {
   const [activePage, setActivePage] = useState<PageKey>('dashboard')
   const [dashboardMonth, setDashboardMonth] = useState<DashboardMonth>('June 2026')
+  const [donationRecords, setDonationRecords] = useState<Donation[]>(() => loadDonationRecords())
+
+  const handleDonationCreate = (donation: Donation) => {
+    const nextDonations = addDonationRecord(donation)
+    setDonationRecords(nextDonations)
+    setDashboardMonth('June 2026')
+    setActivePage('dashboard')
+  }
 
   const pageMap: Record<PageKey, React.ReactNode> = {
-    dashboard: <DashboardPage selectedMonth={dashboardMonth} />,
-    donations: <DonationsPage />,
+    dashboard: <DashboardPage donationRecords={donationRecords} selectedMonth={dashboardMonth} />,
+    donations: <DonationsPage donationRecords={donationRecords} onDonationCreate={handleDonationCreate} />,
     stakeholders: <StakeholdersPage />,
     partnerships: <PartnershipsPage />,
     reports: <ReportsPage />,
@@ -34,7 +44,7 @@ function App() {
           colorText: '#0E2738',
           colorBgLayout: '#F4F7F8',
           borderRadius: 8,
-          fontFamily: '"JetBrains Mono", Consolas, "Liberation Mono", monospace',
+          fontFamily: '"Geist Sans", "Segoe UI", system-ui, sans-serif',
         },
         components: {
           Button: {

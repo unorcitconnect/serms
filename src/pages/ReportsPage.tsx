@@ -3,7 +3,7 @@ import { ModuleCard } from '../components/ModuleCard'
 
 export function ReportsPage() {
   return (
-    <ModuleCard eyebrow="Reports Generator" maxWidth="max-w-xl" title="Compile System Data & Analytics">
+    <ModuleCard eyebrow="Reports Generator" title="Compile System Data & Analytics">
       <Form
         initialValues={{
           modulePool: 'Donation Trend Summaries & Breakdown',

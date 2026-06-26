@@ -1,10 +1,4 @@
-import {
-  AlertOutlined,
-  GiftOutlined,
-  TeamOutlined,
-  UsergroupAddOutlined,
-  WarningFilled,
-} from '@ant-design/icons'
+import { GiftOutlined, TeamOutlined, UsergroupAddOutlined, WarningFilled } from '@ant-design/icons'
 import { Avatar, Card, Progress, Select, Space, Table, Tag, Typography } from 'antd'
 import type { ColumnsType } from 'antd/es/table'
 import { dashboardMockByMonth, donors, type DashboardMonth } from '../data/mockData'
@@ -21,14 +15,25 @@ const recentDonationColumns: ColumnsType<Donation> = [
     title: 'Name',
     dataIndex: 'donorId',
     key: 'donorId',
-    render: (donorId: number) => {
+    render: (donorId: number, record) => {
+      if (record.anonymousPublicPost) {
+        return (
+          <Space>
+            <Avatar size={26} className="bg-[#EAF8FA] text-[#008FA2]">
+              A
+            </Avatar>
+            <Typography.Text className="text-sm">Anonymous</Typography.Text>
+          </Space>
+        )
+      }
+
       const donor = donors.find((item) => item.donorId === donorId)
       return (
         <Space>
           <Avatar size={26} className="bg-[#EAF8FA] text-[#008FA2]">
-            {donor?.donorName.charAt(0)}
+            {donor?.donorName.charAt(0) ?? '?'}
           </Avatar>
-          <Typography.Text className="text-sm">{donor?.donorName}</Typography.Text>
+          <Typography.Text className="text-sm">{donor?.donorName ?? 'Unknown donor'}</Typography.Text>
         </Space>
       )
     },
@@ -36,6 +41,7 @@ const recentDonationColumns: ColumnsType<Donation> = [
   {
     title: 'State',
     key: 'state',
+    width: 74,
     render: () => <Typography.Text className="text-sm">Admin</Typography.Text>,
   },
   {
@@ -43,17 +49,38 @@ const recentDonationColumns: ColumnsType<Donation> = [
     dataIndex: 'donationValue',
     key: 'donationValue',
     align: 'right',
+    width: 126,
     render: (value: number) => <Typography.Text className="text-sm">{pesoFormatter.format(value)}</Typography.Text>,
   },
 ]
 
 interface DashboardPageProps {
+  donationRecords: Donation[]
   selectedMonth: DashboardMonth
 }
 
-export function DashboardPage({ selectedMonth }: DashboardPageProps) {
+export function DashboardPage({ donationRecords, selectedMonth }: DashboardPageProps) {
   const dashboardData = dashboardMockByMonth[selectedMonth]
-  const totalDonations = dashboardData.recentDonations.reduce((sum, donation) => sum + donation.donationValue, 0)
+  const selectedMonthName = selectedMonth.split(' ')[0]
+  const selectedYear = selectedMonth.split(' ')[1]
+  const monthlyDonationRecords = donationRecords
+    .filter((donation) => {
+      const donationDate = new Date(`${donation.donationDate}T00:00:00`)
+      return (
+        donationDate.toLocaleString('en-US', { month: 'long' }) === selectedMonthName &&
+        String(donationDate.getFullYear()) === selectedYear
+      )
+    })
+    .sort((first, second) => second.donationDate.localeCompare(first.donationDate))
+  const recentDonations = monthlyDonationRecords.length > 0 ? monthlyDonationRecords.slice(0, 5) : dashboardData.recentDonations
+  const totalDonations =
+    monthlyDonationRecords.length > 0
+      ? monthlyDonationRecords.reduce((sum, donation) => sum + donation.donationValue, 0)
+      : recentDonations.reduce((sum, donation) => sum + donation.donationValue, 0)
+  const trend = dashboardData.trend.map((item) =>
+    item.month === selectedMonthName ? { ...item, donation: totalDonations } : item,
+  )
+  const breakdown = monthlyDonationRecords.length > 0 ? buildDonationBreakdown(monthlyDonationRecords) : dashboardData.breakdown
 
   return (
     <div className="space-y-4">
@@ -103,7 +130,7 @@ export function DashboardPage({ selectedMonth }: DashboardPageProps) {
             </Space>
           }
         >
-          <TrendChart trend={dashboardData.trend} />
+          <TrendChart trend={trend} />
         </Card>
 
         <Card
@@ -111,9 +138,9 @@ export function DashboardPage({ selectedMonth }: DashboardPageProps) {
           title={<span className="text-base font-bold text-[#0E2738]">Donation Breakdown by Type</span>}
         >
           <div className="grid min-h-56 grid-cols-[1fr_120px] items-center gap-5">
-            <DonutChart breakdown={dashboardData.breakdown} />
+            <DonutChart breakdown={breakdown} />
             <div className="space-y-3">
-              {dashboardData.breakdown.map((item) => (
+              {breakdown.map((item) => (
                 <div className="flex items-center gap-2 text-sm" key={`${item.label}-${item.color}`}>
                   <span className="h-3 w-3 rounded-sm" style={{ backgroundColor: item.color }} />
                   <span>{item.label}</span>
@@ -124,15 +151,15 @@ export function DashboardPage({ selectedMonth }: DashboardPageProps) {
         </Card>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[minmax(460px,0.85fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)]">
         <Card
-          className="border-slate-200 shadow-sm xl:col-span-1"
+          className="min-w-0 border-slate-200 shadow-sm"
           extra={<Typography.Link className="text-xs">View all</Typography.Link>}
           title={<span className="text-base font-bold text-[#0E2738]">Recent Donations</span>}
         >
           <Table
             columns={recentDonationColumns}
-            dataSource={dashboardData.recentDonations}
+            dataSource={recentDonations}
             pagination={false}
             rowKey="donationId"
             size="small"
@@ -140,43 +167,43 @@ export function DashboardPage({ selectedMonth }: DashboardPageProps) {
         </Card>
 
         <Card
-          className="border-slate-200 shadow-sm xl:col-span-1"
+          className="min-w-0 border-slate-200 shadow-sm"
           title={<span className="text-base font-bold text-[#0E2738]">Upcoming Partnership Events</span>}
         >
           <CalendarPreview event={dashboardData.partnershipEvent} />
         </Card>
 
         <Card
-          className="border-slate-200 shadow-sm xl:col-span-1"
+          className="min-w-0 border-slate-200 shadow-sm"
           title={<span className="text-base font-bold text-[#0E2738]">Critical Inventory Alerts</span>}
         >
           <div className="space-y-3">
-            {dashboardData.inventoryAlerts.map((alert) => (
-              <div className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-b-0" key={alert.id}>
-                <div>
-                  <Typography.Text className="block text-sm font-semibold text-[#0E2738]">{alert.title}</Typography.Text>
-                  <Typography.Text className="text-xs text-slate-500">{alert.detail}</Typography.Text>
+            {dashboardData.inventoryAlerts.map((alert) => {
+              const hasCriticalTitle = alert.title.toLowerCase().includes('critical')
+
+              return (
+                <div className="flex items-center justify-between border-b border-slate-100 pb-2 last:border-b-0" key={alert.id}>
+                  <div>
+                    <Typography.Text className="block text-sm font-semibold text-[#0E2738]">{alert.title}</Typography.Text>
+                    <Typography.Text className="text-xs text-slate-500">{alert.detail}</Typography.Text>
+                  </div>
+                  <WarningFilled className="text-lg" style={{ color: hasCriticalTitle ? '#DC2626' : '#0E2738' }} />
                 </div>
-                {alert.severity === 'critical' ? (
-                  <AlertOutlined className="text-red-500" />
-                ) : (
-                  <WarningFilled className="text-orange-400" />
-                )}
-              </div>
-            ))}
+              )
+            })}
           </div>
         </Card>
 
         <Card
-          className="border-slate-200 shadow-sm xl:col-span-1"
+          className="min-w-0 border-slate-200 shadow-sm"
           title={<span className="text-base font-bold text-[#0E2738]">Stakeholder Engagement</span>}
         >
           <div className="grid min-h-48 place-items-center">
             <Progress
               type="circle"
               percent={dashboardData.engagementPercent}
+              railColor="#E8EEF5"
               strokeColor="#2658C4"
-              trailColor="#E8EEF5"
               format={(percent) => (
                 <span className="text-center">
                   <span className="block text-3xl font-bold text-[#0E2738]">{percent}</span>
@@ -189,6 +216,30 @@ export function DashboardPage({ selectedMonth }: DashboardPageProps) {
       </div>
     </div>
   )
+}
+
+function buildDonationBreakdown(records: Donation[]) {
+  const palette = {
+    Monetary: '#2658C4',
+    'In-Kind Items': '#3198D5',
+    'Service / Hours': '#24A564',
+  }
+  const totals = records.reduce<Record<Donation['donationType'], number>>(
+    (summary, record) => {
+      summary[record.donationType] += record.donationValue
+      return summary
+    },
+    { Monetary: 0, 'In-Kind Items': 0, 'Service / Hours': 0 },
+  )
+  const grandTotal = Object.values(totals).reduce((sum, value) => sum + value, 0)
+
+  return Object.entries(totals)
+    .filter(([, value]) => value > 0)
+    .map(([label, value]) => ({
+      label,
+      value: Math.round((value / grandTotal) * 100),
+      color: palette[label as Donation['donationType']],
+    }))
 }
 
 function MetricCard({

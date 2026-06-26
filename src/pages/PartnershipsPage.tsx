@@ -3,11 +3,7 @@ import { ModuleCard } from '../components/ModuleCard'
 
 export function PartnershipsPage() {
   return (
-    <ModuleCard
-      eyebrow="Partnerships (UNO-R) Module"
-      maxWidth="max-w-xl"
-      title="Document Partnership Agreement & MOA"
-    >
+    <ModuleCard eyebrow="Partnerships (UNO-R) Module" title="Document Partnership Agreement & MOA">
       <Form
         initialValues={{
           projectTitle: 'UNO-R Tech Training & Lab Mapping',

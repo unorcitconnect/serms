@@ -1,12 +1,12 @@
 @import 'tailwindcss';
 @import 'antd/dist/reset.css';
-@import '@fontsource/jetbrains-mono/400.css';
-@import '@fontsource/jetbrains-mono/500.css';
-@import '@fontsource/jetbrains-mono/600.css';
-@import '@fontsource/jetbrains-mono/700.css';
+@import '@fontsource/geist-sans/400.css';
+@import '@fontsource/geist-sans/500.css';
+@import '@fontsource/geist-sans/600.css';
+@import '@fontsource/geist-sans/700.css';
 
 :root {
-  font-family: 'JetBrains Mono', Consolas, 'Liberation Mono', monospace;
+  font-family: 'Geist Sans', 'Segoe UI', system-ui, sans-serif;
   color: #0e2738;
   background: #f4f7f8;
   font-synthesis: none;

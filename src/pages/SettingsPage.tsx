@@ -3,7 +3,7 @@ import { ModuleCard } from '../components/ModuleCard'
 
 export function SettingsPage() {
   return (
-    <ModuleCard eyebrow="System Settings" maxWidth="max-w-xl" title="Configuration & Parameters">
+    <ModuleCard eyebrow="System Settings" title="Configuration & Parameters">
       <Form initialValues={{ anonymousSummaries: true, threshold: 15 }} layout="vertical">
         <Form.Item label="Data & Privacy Control" name="anonymousSummaries" valuePropName="checked">
           <div className="flex items-center justify-between gap-4 rounded-md border border-slate-200 bg-slate-50 p-3">
