@@ -1,0 +1,42 @@
+<div class="min-h-screen bg-slate-100 flex items-center justify-center p-6">
+  <div class="bg-white rounded-xl shadow-md border border-slate-200 w-full max-w-xl overflow-hidden">
+    <!-- Header -->
+    <div class="bg-slate-50 p-6 border-b border-slate-200">
+      <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">System Settings</h2>
+      <h1 class="text-xl font-bold text-slate-800 mt-1">Configuration & Parameters</h1>
+    </div>
+    <!-- Form -->
+    <form class="p-6 space-y-5">
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1">Data & Privacy Control</label>
+        <div class="flex items-center justify-between bg-slate-50 p-3 rounded-lg border border-slate-200 mt-1">
+          <span class="text-sm text-slate-600">Enable Anonymous Donation Summaries on Public Feeds</span>
+          <button type="button" class="bg-blue-600 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none">
+            <span class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+          </button>
+        </div>
+      </div>
+      <div>
+        <label class="block text-sm font-semibold text-slate-700 mb-1">Critical Inventory Threshold Limits</label>
+        <p class="text-xs text-slate-500 mb-2">Flag item stock level alerts when quantities fall below configuration limits:</p>
+        <div class="flex items-center space-x-3">
+          <input type="number" value="15" class="w-20 px-3 py-2 border border-slate-300 rounded-lg shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 text-center font-semibold">
+          <span class="text-sm text-slate-600 font-medium">units</span>
+        </div>
+      </div>
+      <div class="border-t border-slate-200 pt-4">
+        <label class="block text-sm font-semibold text-slate-700 mb-1">Database System Backups</label>
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mt-1">
+          <div class="text-xs text-slate-500">
+            <span>Last automated backup completed:</span>
+            <span class="block font-semibold text-slate-700 mt-0.5">Yesterday, 11:30 PM</span>
+          </div>
+          <button type="button" class="px-4 py-2 border border-slate-300 rounded-lg text-xs font-bold text-slate-700 bg-white hover:bg-slate-50 shadow-sm transition duration-150">RUN MANUAL DATABASE BACKUP NOW</button>
+        </div>
+      </div>
+      <div class="pt-2">
+        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 px-4 rounded-lg shadow transition duration-150">SAVE SYSTEM PREFERENCES</button>
+      </div>
+    </form>
+  </div>
+</div>

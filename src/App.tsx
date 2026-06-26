@@ -1,0 +1,94 @@
+import { ConfigProvider, theme } from 'antd'
+import { useState } from 'react'
+import { dashboardMockByMonth, dashboardMonths, type DashboardMonth } from './data/mockData'
+import { AppShell, type PageKey } from './layouts/AppShell'
+import { DashboardPage } from './pages/DashboardPage'
+import { DonationsPage } from './pages/DonationsPage'
+import { PartnershipsPage } from './pages/PartnershipsPage'
+import { ReportsPage } from './pages/ReportsPage'
+import { SettingsPage } from './pages/SettingsPage'
+import { StakeholdersPage } from './pages/StakeholdersPage'
+import './App.css'
+
+function App() {
+  const [activePage, setActivePage] = useState<PageKey>('dashboard')
+  const [dashboardMonth, setDashboardMonth] = useState<DashboardMonth>('June 2026')
+
+  const pageMap: Record<PageKey, React.ReactNode> = {
+    dashboard: <DashboardPage selectedMonth={dashboardMonth} />,
+    donations: <DonationsPage />,
+    stakeholders: <StakeholdersPage />,
+    partnerships: <PartnershipsPage />,
+    reports: <ReportsPage />,
+    settings: <SettingsPage />,
+  }
+
+  return (
+    <ConfigProvider
+      theme={{
+        algorithm: theme.defaultAlgorithm,
+        token: {
+          colorPrimary: '#0E2738',
+          colorInfo: '#008FA2',
+          colorSuccess: '#11A6B2',
+          colorText: '#0E2738',
+          colorBgLayout: '#F4F7F8',
+          borderRadius: 8,
+          fontFamily: '"JetBrains Mono", Consolas, "Liberation Mono", monospace',
+        },
+        components: {
+          Button: {
+            colorPrimary: '#008FA2',
+            colorPrimaryHover: '#0E2738',
+            controlHeight: 40,
+            borderRadius: 8,
+          },
+          Card: {
+            headerFontSize: 16,
+          },
+          Form: {
+            labelColor: '#0E2738',
+            labelFontSize: 14,
+            itemMarginBottom: 18,
+          },
+          Input: {
+            activeBorderColor: '#008FA2',
+            hoverBorderColor: '#11A6B2',
+          },
+          InputNumber: {
+            activeBorderColor: '#008FA2',
+            hoverBorderColor: '#11A6B2',
+          },
+          Menu: {
+            itemSelectedBg: '#E9EEF9',
+            itemSelectedColor: '#0E2738',
+          },
+          Select: {
+            activeBorderColor: '#008FA2',
+            hoverBorderColor: '#11A6B2',
+          },
+          Table: {
+            cellFontSize: 13,
+            headerBg: '#FFFFFF',
+          },
+        },
+      }}
+    >
+      <AppShell
+        activePage={activePage}
+        dashboardMonth={dashboardMonth}
+        dashboardMonthOptions={dashboardMonths}
+        onDashboardMonthChange={(month) => {
+          if (month in dashboardMockByMonth) {
+            setDashboardMonth(month as DashboardMonth)
+          }
+        }}
+        onPageChange={setActivePage}
+      >
+        {pageMap[activePage]}
+      </AppShell>
+    </ConfigProvider>
+  )
+}
+
+export default App

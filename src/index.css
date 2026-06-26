@@ -1,0 +1,26 @@
+@import 'tailwindcss';
+@import 'antd/dist/reset.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/600.css';
+@import '@fontsource/jetbrains-mono/700.css';
+
+:root {
+  font-family: 'JetBrains Mono', Consolas, 'Liberation Mono', monospace;
+  color: #0e2738;
+  background: #f4f7f8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #f4f7f8;
+}
+
+#root {
+  min-height: 100vh;
+}

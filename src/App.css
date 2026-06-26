@@ -1,0 +1,88 @@
+.serms-menu .ant-menu-item {
+  height: 42px;
+  margin-inline: 0;
+  width: 100%;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.serms-menu .ant-menu-item-icon {
+  font-size: 17px;
+}
+
+.serms-header {
+  color: #ffffff;
+}
+
+.serms-header .ant-typography,
+.serms-header .ant-btn,
+.serms-header .anticon {
+  color: #ffffff;
+}
+
+.serms-header .ant-avatar .anticon {
+  color: #0e2738;
+}
+
+.event-day:hover ~ .calendar-event-popover,
+.calendar-event-popover:hover {
+  opacity: 1;
+}
+
+.serms-module-surface {
+  background:
+    linear-gradient(135deg, rgba(17, 166, 178, 0.12), rgba(255, 255, 255, 0) 34%),
+    linear-gradient(315deg, rgba(0, 79, 121, 0.08), rgba(255, 255, 255, 0) 42%);
+}
+
+.serms-module-card {
+  border-radius: 12px;
+}
+
+.serms-module-card .ant-form-item-label > label {
+  height: auto;
+  color: #0e2738;
+  font-size: 13px;
+  letter-spacing: 0;
+}
+
+.serms-module-card .ant-input,
+.serms-module-card .ant-input-number,
+.serms-module-card .ant-select-selector,
+.serms-module-card .ant-picker {
+  min-height: 42px;
+  border-color: #d9e5ea;
+  background: #fbfdfe;
+  box-shadow: inset 0 1px 0 rgba(14, 39, 56, 0.03);
+}
+
+.serms-module-card .ant-input-number,
+.serms-module-card .ant-picker {
+  width: 100%;
+}
+
+.serms-module-card .ant-checkbox-wrapper,
+.serms-module-card .ant-radio-wrapper {
+  color: #334155;
+  font-size: 14px;
+}
+
+.serms-module-card .ant-btn-primary {
+  height: 42px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 20px rgba(0, 143, 162, 0.22);
+}
+
+.ant-card {
+  border-radius: 8px;
+}
+
+.ant-form-item-label > label {
+  font-weight: 600;
+}
+
+.ant-table-wrapper .ant-table-thead > tr > th {
+  color: #0e2738;
+  font-weight: 700;
+}
